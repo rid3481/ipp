@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>3481地區 2025-26年度 IPP聯誼會 幸運抽獎</title>
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="3481地區 2025-26年度 IPP聯誼會 幸運抽獎">
+<meta property="og:description" content="填寫分區、社名、Nickname，取得抽獎資格">
+<meta property="og:image" content="https://rid3481.github.io/ipp/logo.png">
+<style>
+:root{
+  --navy:#0b2a4a; --navy2:#123d68; --blue:#1d6fb8; --teal:#2aa9b8;
+  --pink:#e5127d; --purple:#8e1a8e; --gold:#c9a55f; --gold2:#f1dba6;
+  --ink:#16263a; --muted:#6b7a8c; --line:#e3e8ef; --card:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  color:var(--ink); min-height:100vh; -webkit-text-size-adjust:100%;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(229,18,125,.35), transparent 60%),
+    radial-gradient(100% 50% at 0% 10%, rgba(42,169,184,.45), transparent 60%),
+    linear-gradient(180deg,var(--navy) 0%, var(--navy2) 55%, #1a2f6b 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+.wrap.wide{max-width:760px}
+header{text-align:center;color:#fff;padding:10px 0 18px}
+header img{width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.35);border:3px solid #fff}
+header .d{margin-top:12px;font-size:14px;letter-spacing:.18em;color:var(--gold2)}
+header h1{margin:4px 0 2px;font-size:26px;letter-spacing:.06em;text-wrap:balance}
+header .t{display:inline-block;margin-top:8px;padding:4px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.3em;text-indent:.3em;
+  background:linear-gradient(90deg,var(--pink),var(--purple));}
+.card{background:var(--card);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 10px 30px rgba(3,15,35,.28)}
+.card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--pink),var(--purple))}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px;color:#2b3b50}
+select,input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#f8fafc;color:var(--ink);appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236b7a8c' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+select:focus,input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(29,111,184,.15)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.btn{width:100%;margin-top:18px;padding:14px;font-size:18px;font-weight:800;letter-spacing:.1em;color:#fff;
+  background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 6px 16px rgba(229,18,125,.35)}
+.btn:disabled{opacity:.55;box-shadow:none;cursor:default}
+.btn.sm{width:auto;margin:0;padding:9px 16px;font-size:15px;letter-spacing:.04em;box-shadow:none}
+.btn.ghost{background:#eef2f7;color:#34465c;box-shadow:none}
+.btn.gold{background:linear-gradient(90deg,#b98a35,#e0bd72);box-shadow:0 6px 16px rgba(185,138,53,.35)}
+.link{background:none;color:var(--blue);font-size:14px;padding:6px 0;text-decoration:underline}
+.err{color:#c81e4a;font-size:14px;margin-top:10px;min-height:1em}
+.me{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,#e9f8f3,#eef6ff);border:1.5px solid #bfe6d8;margin-bottom:8px}
+.me .ok{flex:none;width:34px;height:34px;border-radius:50%;background:#12a37a;color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.me b{font-size:18px;display:block;word-break:break-word}
+.me span{font-size:13px;color:var(--muted)}
+.stat{display:flex;gap:10px}
+.stat div{flex:1;text-align:center;background:#f3f6fa;border-radius:14px;padding:10px 6px}
+.stat b{display:block;font-size:28px;color:var(--navy2);font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--muted)}
+.prize{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.prize:first-of-type{border-top:0}
+.prize .no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--gold),#a67b2c)}
+.prize .info{flex:1;min-width:0}
+.prize .pn{font-weight:800;font-size:16.5px}
+.prize .pw{font-size:14px;color:var(--muted);margin-top:2px;word-break:break-word}
+.prize .pw.won{color:var(--pink);font-weight:800;font-size:16px}
+.prize .pw.won small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.prize .acts{display:flex;flex-direction:column;gap:6px;flex:none}
+.prize.mine{background:linear-gradient(90deg,#fff4fa,#fff);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.pill.on{background:#dff5ec;color:#0c7a5a}.pill.off{background:#fde4ea;color:#b01c44}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qr{text-align:center}
+.qr svg{width:210px;height:210px;max-width:70vw}
+.url{font-size:13px;word-break:break-all;background:#f3f6fa;border-radius:10px;padding:8px 10px;margin:8px 0;user-select:all}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--muted);font-weight:600}
+td.x{text-align:right;white-space:nowrap}
+td .tag{font-size:12px;color:var(--muted)}
+tr.gone td{color:#a9b3bf;text-decoration:line-through}
+.mini{font-size:12.5px;padding:5px 9px;border-radius:8px;background:#eef2f7;color:#5b6b7e}
+footer{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin-top:22px}
+[hidden]{display:none!important}
+
+/* 開獎舞台 */
+#stage{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;
+  background:radial-gradient(90% 60% at 50% 40%, #2a2f86 0%, #0b1f3d 70%, #06142a 100%)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage .sp{font-size:15px;letter-spacing:.3em;color:var(--gold2)}
+#stage .sn{font-size:clamp(28px,8vw,46px);font-weight:900;margin:6px 0 26px;background:linear-gradient(90deg,#f6e2ae,#d9a94e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#stage .box{width:min(92vw,560px);min-height:190px;border-radius:24px;padding:22px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);border:2px solid rgba(241,219,166,.55);box-shadow:0 0 60px rgba(229,18,125,.35), inset 0 0 30px rgba(255,255,255,.05)}
+#stage .sz{font-size:clamp(16px,4.6vw,22px);color:#cfe3ff;min-height:1.4em}
+#stage .sk{font-size:clamp(34px,11vw,68px);font-weight:900;line-height:1.15;margin-top:6px;word-break:break-word}
+#stage.rolling .sk{filter:blur(.6px);opacity:.92}
+#stage.done .box{animation:pop .5s cubic-bezier(.2,1.6,.4,1);border-color:#f6e2ae;background:linear-gradient(135deg,rgba(229,18,125,.45),rgba(142,26,142,.45))}
+#stage .msg{margin-top:20px;font-size:20px;font-weight:800;min-height:1.5em;color:#ffe08a}
+#stage .close{margin-top:22px;padding:10px 28px;font-size:16px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+@keyframes pop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#stage.done .box{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header>
+    <img src="logo.png" alt="3481地區 IPP聯誼會" width="112" height="112">
+    <div class="d">國際扶輪 3481 地區</div>
+    <h1>2025-26 年度 IPP 聯誼會</h1>
+    <div class="t" id="tag">幸運抽獎</div>
+  </header>
+
+  <!-- 社友：登記 -->
+  <section id="member" hidden>
+    <div class="card" id="meCard" hidden>
+      <h2>已取得抽獎資格</h2>
+      <div id="meList"></div>
+      <button class="link" id="addMore">幫其他社友登記</button>
+    </div>
+
+    <div class="card" id="formCard" hidden>
+      <h2>登記抽獎資格</h2>
+      <form id="form" autocomplete="off">
+        <label for="zone">分區</label>
+        <select id="zone" required></select>
+        <label for="club">社名</label>
+        <input type="text" id="club" maxlength="20" placeholder="例如：龍翔" required>
+        <label for="nick">扶輪 Nickname</label>
+        <input type="text" id="nick" maxlength="30" placeholder="例如：Prevers" required autocapitalize="words">
+        <div class="err" id="err"></div>
+        <button class="btn" id="submit" type="submit">取得抽獎資格</button>
+        <div class="hint" style="text-align:center;margin-top:10px">每位社友登記一次即可，重複填寫不會增加中獎機會</div>
+      </form>
+    </div>
+    <div class="card" id="closedCard" hidden>
+      <h2>登記已截止</h2>
+      <div class="hint" style="font-size:14px">抽獎即將開始，請留在這個頁面，開獎結果會同步顯示。</div>
+    </div>
+  </section>
+
+  <!-- 中控 -->
+  <section id="admin" hidden>
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">中控台 <span class="pill" id="openPill"></span></h2>
+        <button class="btn sm ghost" id="toggleOpen"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 共用：即時看板 -->
+  <div class="card" id="board" hidden>
+    <h2>開獎看板</h2>
+    <div class="stat">
+      <div><b id="cnt">–</b><span>已登記人數</span></div>
+      <div><b id="left">–</b><span>尚未開出獎項</span></div>
+    </div>
+    <div id="prizes" style="margin-top:8px"></div>
+    <div class="hint" id="live" style="text-align:center;margin-top:6px">畫面會自動更新，開獎時同步顯示</div>
+  </div>
+
+  <section id="admin2" hidden>
+    <div class="card qr">
+      <h2>社友登記入口</h2>
+      <div id="qr"></div>
+      <div class="url" id="regUrl"></div>
+      <button class="btn sm ghost" id="copyUrl">複製網址</button>
+    </div>
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">登記名單</h2>
+        <button class="btn sm ghost" id="loadList">載入／更新名單</button>
+      </div>
+      <div id="list" style="margin-top:10px;overflow-x:auto"></div>
+    </div>
+  </section>
+
+  <footer>Rotary International District 3481 · IPP 2025-26</footer>
+</div>
+
+<div id="stage" hidden>
+  <canvas id="fx"></canvas>
+  <div class="sp">現在抽出</div>
+  <div class="sn" id="sName"></div>
+  <div class="box">
+    <div class="sz" id="sZone"></div>
+    <div class="sk" id="sNick"></div>
+  </div>
+  <div class="msg" id="sMsg"></div>
+  <button class="close" id="sClose" hidden>關閉</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+var API = 'https://script.google.com/macros/s/AKfycbyY2-kPC5KO3ptjH2kFDLe50HKDLQr6cezIE-xku4nwTHbl4qLIH70B30ObgRqlPZz2/exec';
+var ZONES = 11, REVEAL = 9000;
+var KEY = new URLSearchParams(location.search).get('admin');
+var isAdmin = !!KEY;
+var $ = function(id){ return document.getElementById(id); };
+var S = null, offset = 0, seen = null, pending = null, adding = false, busy = false;
+
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function zoneName(z){ return '第 ' + z + ' 分區'; }
+function who(w){ return zoneName(w.zone) + '・' + w.club; }
+function serverNow(){ return Date.now() + offset; }
+
+function api(action, data){
+  var body = Object.assign({ action: action }, data || {});
+  if (KEY) body.key = KEY;
+  return fetch(API, { method: 'POST', body: JSON.stringify(body) })
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (!j.ok) throw new Error(j.error || '發生錯誤'); return j; });
+}
+
+/* ---- 我的登記（存在這支手機） ---- */
+function getMe(){ try { return JSON.parse(localStorage.getItem('ipp_me') || '[]'); } catch(e){ return []; } }
+function saveMe(list){ try { localStorage.setItem('ipp_me', JSON.stringify(list)); } catch(e){} }
+function isMine(id){ return getMe().some(function(m){ return m.id === id; }); }
+
+/* ---- 狀態 ---- */
+function apply(s){
+  offset = s.now - Date.now();
+  var L = s.last;
+  if (seen === null) seen = (L && L.type === 'draw' && serverNow() < L.ts + REVEAL) ? 0 : (L ? L.id : 0);
+  S = s;
+  if (L && L.id !== seen){
+    seen = L.id;
+    var p = s.prizes[L.idx];
+    if (L.type === 'draw' && p && p.winner && serverNow() < L.ts + 90000) show(s, L);
+    else if (L.type === 'void') hideStage();
+  }
+  render();
+}
+
+function render(){
+  if (!S) return;
+  $('board').hidden = false;
+  $('cnt').textContent = S.count;
+  var left = S.prizes.filter(function(p){ return !p.winner; }).length + (pending ? 1 : 0);
+  $('left').textContent = left;
+  var box = $('prizes'); box.textContent = '';
+  var next = -1;
+  S.prizes.forEach(function(p, i){ if (next < 0 && !p.winner) next = i; });
+  S.prizes.forEach(function(p, i){
+    var hiding = pending && pending.idx === i;
+    var row = el('div', 'prize');
+    row.appendChild(el('div', 'no', i + 1));
+    var info = el('div', 'info');
+    info.appendChild(el('div', 'pn', p.name));
+    var pw;
+    if (hiding) pw = el('div', 'pw', '抽獎中…');
+    else if (p.winner){
+      pw = el('div', 'pw won', p.winner.nick);
+      pw.appendChild(el('small', '', who(p.winner)));
+      if (isMine(p.winner.id)) row.classList.add('mine');
+    } else pw = el('div', 'pw', '尚未開獎');
+    info.appendChild(pw);
+    row.appendChild(info);
+    if (isAdmin){
+      var acts = el('div', 'acts');
+      if (p.winner && !hiding){
+        var v = el('button', 'btn sm ghost', '作廢重抽');
+        v.onclick = function(){ doVoid(i, p); };
+        acts.appendChild(v);
+      } else if (!p.winner){
+        var d = el('button', 'btn sm gold', '抽獎');
+        d.disabled = busy || !!pending || i !== next || S.pool < 1;
+        d.onclick = function(){ doDraw(i, p); };
+        acts.appendChild(d);
+      }
+      row.appendChild(acts);
+    }
+    box.appendChild(row);
+  });
+  if (isAdmin){
+    $('openPill').textContent = S.open ? '開放登記中' : '已截止登記';
+    $('openPill').className = 'pill ' + (S.open ? 'on' : 'off');
+    $('toggleOpen').textContent = S.open ? '截止登記' : '重新開放';
+    $('live').textContent = '可抽人數 ' + S.pool + ' 人（已扣除得獎與作廢）';
+  } else renderMember();
+}
+
+function renderMember(){
+  var me = getMe();
+  $('meCard').hidden = !me.length;
+  var list = $('meList'); list.textContent = '';
+  me.forEach(function(m){
+    var d = el('div', 'me');
+    d.appendChild(el('div', 'ok', '✓'));
+    var t = el('div');
+    t.appendChild(el('b', '', m.nick));
+    t.appendChild(el('span', '', who(m)));
+    d.appendChild(t);
+    list.appendChild(d);
+  });
+  var open = S ? S.open : true;
+  var wantForm = !me.length || adding;
+  $('formCard').hidden = !(wantForm && open);
+  $('closedCard').hidden = !(!open && !me.length);
+  $('addMore').hidden = adding || !open;
+}
+
+/* ---- 開獎舞台 ---- */
+var rollTimer = null, revealTimer = null;
+function show(s, L){
+  var p = s.prizes[L.idx], w = p.winner;
+  var names = (s.roll || []).concat([w]);
+  if (names.length < 2) names = names.concat([w]);
+  pending = { idx: L.idx };
+  var st = $('stage');
+  st.hidden = false; st.className = 'rolling';
+  $('sName').textContent = p.name;
+  $('sMsg').textContent = ''; $('sClose').hidden = true;
+  stopFx();
+  clearInterval(rollTimer); clearTimeout(revealTimer);
+  var k = Math.floor(Math.random() * names.length);
+  rollTimer = setInterval(function(){
+    k = (k + 1 + Math.floor(Math.random() * 3)) % names.length;
+    $('sZone').textContent = who(names[k]);
+    $('sNick').textContent = names[k].nick;
+  }, 85);
+  var wait = Math.max(1500, L.ts + REVEAL - serverNow());
+  revealTimer = setTimeout(function(){
+    clearInterval(rollTimer);
+    st.className = 'done';
+    $('sZone').textContent = who(w);
+    $('sNick').textContent = w.nick;
+    $('sMsg').textContent = isMine(w.id) ? '🎉 恭喜您中獎！請上台領獎' : '🎉 恭喜得獎！';
+    $('sClose').hidden = false;
+    pending = null;
+    startFx();
+    render();
+    if (navigator.vibrate && isMine(w.id)) navigator.vibrate([200, 100, 200]);
+  }, wait);
+}
+function hideStage(){
+  clearInterval(rollTimer); clearTimeout(revealTimer); stopFx();
+  pending = null; $('stage').hidden = true;
+}
+$('sClose').onclick = function(){ hideStage(); render(); };
+
+var fxRaf = 0;
+function startFx(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var c = $('fx'), ctx = c.getContext('2d');
+  var W = c.width = c.clientWidth, H = c.height = c.clientHeight;
+  var cols = ['#e5127d', '#8e1a8e', '#2aa9b8', '#1d6fb8', '#f1dba6', '#ffffff'];
+  var ps = [];
+  for (var i = 0; i < 140; i++) ps.push({ x: Math.random() * W, y: -Math.random() * H, r: 4 + Math.random() * 6, vy: 2 + Math.random() * 4, vx: -1.5 + Math.random() * 3, a: Math.random() * 6.3, c: cols[i % cols.length] });
+  var t0 = Date.now();
+  (function tick(){
+    ctx.clearRect(0, 0, W, H);
+    ps.forEach(function(p){
+      p.y += p.vy; p.x += p.vx; p.a += .12;
+      if (p.y > H + 10 && Date.now() - t0 < 6000){ p.y = -10; p.x = Math.random() * W; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); ctx.restore();
+    });
+    if (Date.now() - t0 < 9000) fxRaf = requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
+  })();
+}
+function stopFx(){ cancelAnimationFrame(fxRaf); var c = $('fx'); c.getContext('2d').clearRect(0, 0, c.width, c.height); }
+
+/* ---- 輪詢 ---- */
+var pollTimer = null;
+function poll(){
+  clearTimeout(pollTimer);
+  var go = function(){
+    var allDone = S && !pending && S.prizes.length && S.prizes.every(function(p){ return p.winner; });
+    var base = isAdmin ? 3500 : (allDone ? 20000 : 5000);
+    pollTimer = setTimeout(poll, base + Math.random() * 2000);
+  };
+  if (document.hidden){ go(); return; }
+  api('state').then(apply).catch(function(){}).then(go);
+}
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) poll(); });
+
+/* ---- 社友登記 ---- */
+function initMember(){
+  $('member').hidden = false;
+  var z = $('zone');
+  var o = el('option', '', '請選擇分區'); o.value = ''; z.appendChild(o);
+  for (var i = 1; i <= ZONES; i++){ o = el('option', '', zoneName(i)); o.value = i; z.appendChild(o); }
+  renderMember();
+  $('addMore').onclick = function(){ adding = true; renderMember(); $('club').focus(); };
+  $('form').onsubmit = function(ev){
+    ev.preventDefault();
+    var btn = $('submit');
+    $('err').textContent = '';
+    btn.disabled = true; btn.textContent = '登記中…';
+    api('register', { zone: z.value, club: $('club').value, nick: $('nick').value })
+      .then(function(r){
+        var me = getMe().filter(function(m){ return m.id !== r.id; });
+        me.push({ id: r.id, zone: r.zone, club: r.club, nick: r.nick });
+        saveMe(me);
+        adding = false;
+        $('form').reset();
+        renderMember();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        poll();
+      })
+      .catch(function(e){ $('err').textContent = e.message === 'Failed to fetch' ? '網路不穩，請再試一次' : e.message; })
+      .then(function(){ btn.disabled = false; btn.textContent = '取得抽獎資格'; });
+  };
+}
+
+/* ---- 中控 ---- */
+function act(action, data){
+  if (busy) return Promise.resolve();
+  busy = true; render();
+  return api(action, data).then(function(s){ busy = false; apply(s); })
+    .catch(function(e){ busy = false; render(); alert(e.message); });
+}
+function doDraw(i, p){
+  if (!confirm('抽出「' + p.name + '」？\n（目前可抽 ' + S.pool + ' 人）')) return;
+  act('draw', { idx: i });
+}
+function doVoid(i, p){
+  if (!confirm('作廢「' + p.name + '」得獎者 ' + p.winner.nick + '（' + who(p.winner) + '）？\n作廢後此人不會再被抽到，請再按一次「抽獎」重抽。')) return;
+  act('void', { idx: i });
+}
+function loadList(){
+  $('list').textContent = '載入中…';
+  api('list').then(function(r){
+    var box = $('list'); box.textContent = '';
+    if (!r.rows.length){ box.textContent = '尚無登記'; return; }
+    var t = el('table'), h = el('tr');
+    ['#', '分區', '社名', 'Nickname', ''].forEach(function(x){ h.appendChild(el('th', '', x)); });
+    t.appendChild(h);
+    r.rows.forEach(function(x, n){
+      var tr = el('tr', x.status === '移除' ? 'gone' : '');
+      tr.appendChild(el('td', '', n + 1));
+      tr.appendChild(el('td', '', x.zone));
+      tr.appendChild(el('td', '', x.club));
+      tr.appendChild(el('td', '', x.nick));
+      var td = el('td', 'x');
+      if (x.status) td.appendChild(el('span', 'tag', x.status));
+      else {
+        var b = el('button', 'mini', '移除');
+        b.onclick = function(){
+          if (!confirm('移除 ' + x.nick + '（' + x.club + '）的登記？')) return;
+          act('remove', { id: x.id }).then(loadList);
+        };
+        td.appendChild(b);
+      }
+      tr.appendChild(td);
+      t.appendChild(tr);
+    });
+    box.appendChild(t);
+  }).catch(function(e){ $('list').textContent = e.message; });
+}
+function initAdmin(){
+  $('wrap').classList.add('wide');
+  $('admin').hidden = false; $('admin2').hidden = false;
+  $('tag').textContent = '抽獎中控台';
+  $('toggleOpen').onclick = function(){
+    if (S.open && !confirm('截止登記？截止後社友無法再登記（可再重新開放）。')) return;
+    act('setOpen', { open: !S.open });
+  };
+  var url = location.origin + location.pathname;
+  $('regUrl').textContent = url;
+  $('copyUrl').onclick = function(){
+    navigator.clipboard.writeText(url).then(function(){ $('copyUrl').textContent = '已複製'; setTimeout(function(){ $('copyUrl').textContent = '複製網址'; }, 1500); });
+  };
+  window.addEventListener('load', function(){
+    if (!window.qrcode) return;
+    var q = qrcode(0, 'M'); q.addData(url); q.make();
+    $('qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  });
+  $('loadList').onclick = loadList;
+}
+
+if (isAdmin) initAdmin(); else initMember();
+poll();
+})();
+</script>
+</body>
+</html>
