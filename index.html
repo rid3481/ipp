@@ -197,7 +197,7 @@ footer{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin-top:2
 (function(){
 'use strict';
 var API = 'https://script.google.com/macros/s/AKfycbyY2-kPC5KO3ptjH2kFDLe50HKDLQr6cezIE-xku4nwTHbl4qLIH70B30ObgRqlPZz2/exec';
-var ZONES = 11, REVEAL = 9000;
+var ZONES = 11, REVEAL = 10000;
 var KEY = new URLSearchParams(location.search).get('admin');
 var isAdmin = !!KEY;
 var $ = function(id){ return document.getElementById(id); };
@@ -372,7 +372,7 @@ function poll(){
   var go = function(){
     var allDone = S && !pending && S.prizes.length && S.prizes.every(function(p){ return p.winner; });
     var base = isAdmin ? 3500 : (allDone ? 20000 : 5000);
-    pollTimer = setTimeout(poll, base + Math.random() * 2000);
+    pollTimer = setTimeout(poll, base + Math.random() * (isAdmin ? 1500 : 3000));
   };
   if (document.hidden){ go(); return; }
   api('state').then(apply).catch(function(){}).then(go);
