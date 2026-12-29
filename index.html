@@ -125,8 +125,10 @@ footer{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin-top:2
       <form id="form" autocomplete="off">
         <label for="zone">分區</label>
         <select id="zone" required></select>
-        <label for="club">社名</label>
-        <input type="text" id="club" maxlength="20" placeholder="例如：龍翔" required>
+        <div id="clubRow">
+          <label for="club">社名</label>
+          <input type="text" id="club" maxlength="20" placeholder="例如：龍翔" required>
+        </div>
         <label for="nick">扶輪 Nickname</label>
         <input type="text" id="nick" maxlength="30" placeholder="例如：Prevers" required autocapitalize="words">
         <div class="err" id="err"></div>
@@ -205,8 +207,8 @@ var $ = function(id){ return document.getElementById(id); };
 var listSig = '', S = null, offset = 0, seen = null, pending = null, adding = false, busy = false;
 
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-function zoneName(z){ return '第 ' + z + ' 分區'; }
-function who(w){ return zoneName(w.zone) + '・' + w.club; }
+function zoneName(z){ return z === '來賓' ? '來賓' : '第 ' + z + ' 分區'; }
+function who(w){ return w.club ? zoneName(w.zone) + '・' + w.club : zoneName(w.zone); }
 function serverNow(){ return Date.now() + offset; }
 
 function api(action, data){
@@ -390,6 +392,14 @@ function initMember(){
   var z = $('zone');
   var o = el('option', '', '請選擇分區'); o.value = ''; z.appendChild(o);
   for (var i = 1; i <= ZONES; i++){ o = el('option', '', zoneName(i)); o.value = i; z.appendChild(o); }
+  o = el('option', '', '來賓'); o.value = '來賓'; z.appendChild(o);
+  var syncGuest = function(){
+    var g = z.value === '來賓';
+    $('clubRow').hidden = g; $('club').required = !g;
+    if (g) $('club').value = '';
+  };
+  z.onchange = syncGuest;
+  $('form').addEventListener('reset', function(){ setTimeout(syncGuest, 0); });
   renderMember();
   $('addMore').onclick = function(){ adding = true; renderMember(); $('club').focus(); };
   $('form').onsubmit = function(ev){
@@ -449,7 +459,7 @@ function loadList(quiet){
       else {
         var b = el('button', 'mini', '移除');
         b.onclick = function(){
-          if (!confirm('移除 ' + x.nick + '（' + x.club + '）的登記？')) return;
+          if (!confirm('移除 ' + x.nick + '（' + (x.club || x.zone) + '）的登記？')) return;
           act('remove', { id: x.id });
         };
         td.appendChild(b);
