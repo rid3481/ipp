@@ -155,6 +155,7 @@ footer{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin-top:2
     <h2>開獎看板</h2>
     <div class="stat">
       <div><b id="cnt">–</b><span>已登記人數</span></div>
+      <div id="poolBox" hidden><b id="pool">–</b><span>可抽獎人數</span></div>
       <div><b id="left">–</b><span>尚未開出獎項</span></div>
     </div>
     <div id="prizes" style="margin-top:8px"></div>
@@ -162,18 +163,18 @@ footer{text-align:center;color:rgba(255,255,255,.55);font-size:12px;margin-top:2
   </div>
 
   <section id="admin2" hidden>
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">抽獎名單<span id="listN" style="font-weight:500;color:var(--muted);font-size:14px"></span></h2>
+        <button class="btn sm ghost" id="loadList">更新名單</button>
+      </div>
+      <div id="list" style="margin-top:10px;overflow-x:auto"></div>
+    </div>
     <div class="card qr">
       <h2>社友登記入口</h2>
       <div id="qr"></div>
       <div class="url" id="regUrl"></div>
       <button class="btn sm ghost" id="copyUrl">複製網址</button>
-    </div>
-    <div class="card">
-      <div class="row">
-        <h2 style="margin:0">登記名單</h2>
-        <button class="btn sm ghost" id="loadList">載入／更新名單</button>
-      </div>
-      <div id="list" style="margin-top:10px;overflow-x:auto"></div>
     </div>
   </section>
 
@@ -201,7 +202,7 @@ var ZONES = 11, REVEAL = 10000;
 var KEY = new URLSearchParams(location.search).get('admin');
 var isAdmin = !!KEY;
 var $ = function(id){ return document.getElementById(id); };
-var S = null, offset = 0, seen = null, pending = null, adding = false, busy = false;
+var listSig = '', S = null, offset = 0, seen = null, pending = null, adding = false, busy = false;
 
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function zoneName(z){ return '第 ' + z + ' 分區'; }
@@ -280,7 +281,11 @@ function render(){
     $('openPill').textContent = S.open ? '開放登記中' : '已截止登記';
     $('openPill').className = 'pill ' + (S.open ? 'on' : 'off');
     $('toggleOpen').textContent = S.open ? '截止登記' : '重新開放';
-    $('live').textContent = '可抽人數 ' + S.pool + ' 人（已扣除得獎與作廢）';
+    $('poolBox').hidden = false;
+    $('pool').textContent = S.pool;
+    $('live').textContent = '可抽獎人數已扣除得獎與作廢者';
+    var sig = S.count + '/' + S.pool + '/' + (S.last ? S.last.id : 0);
+    if (sig !== listSig){ listSig = sig; loadList(true); }
   } else renderMember();
 }
 
@@ -423,10 +428,12 @@ function doVoid(i, p){
   if (!confirm('作廢「' + p.name + '」得獎者 ' + p.winner.nick + '（' + who(p.winner) + '）？\n作廢後此人不會再被抽到，請再按一次「抽獎」重抽。')) return;
   act('void', { idx: i });
 }
-function loadList(){
-  $('list').textContent = '載入中…';
+function loadList(quiet){
+  if (quiet !== true) $('list').textContent = '載入中…';
   api('list').then(function(r){
     var box = $('list'); box.textContent = '';
+    var live = r.rows.filter(function(x){ return x.status !== '移除'; });
+    $('listN').textContent = '　登記 ' + live.length + ' 人・可抽 ' + live.filter(function(x){ return !x.status; }).length + ' 人';
     if (!r.rows.length){ box.textContent = '尚無登記'; return; }
     var t = el('table'), h = el('tr');
     ['#', '分區', '社名', 'Nickname', ''].forEach(function(x){ h.appendChild(el('th', '', x)); });
@@ -443,7 +450,7 @@ function loadList(){
         var b = el('button', 'mini', '移除');
         b.onclick = function(){
           if (!confirm('移除 ' + x.nick + '（' + x.club + '）的登記？')) return;
-          act('remove', { id: x.id }).then(loadList);
+          act('remove', { id: x.id });
         };
         td.appendChild(b);
       }
@@ -451,7 +458,7 @@ function loadList(){
       t.appendChild(tr);
     });
     box.appendChild(t);
-  }).catch(function(e){ $('list').textContent = e.message; });
+  }).catch(function(e){ if (quiet !== true) $('list').textContent = e.message; else listSig = ''; });
 }
 function initAdmin(){
   $('wrap').classList.add('wide');
